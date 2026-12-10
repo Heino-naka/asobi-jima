@@ -894,6 +894,13 @@ function drawField(){
   ctx.fillStyle='#a4e4fc';for(let y=0;y<H;y+=12){const o=Math.round(Math.sin(tt*2+y/9)*1.5);ctx.fillRect(9+o,y,3,6);ctx.fillRect(W-12-o,y+6,3,6)}
   ctx.fillStyle='#3cbcfc';for(let y=((tt*12)|0)%16;y<H;y+=16){ctx.fillRect(2,y,4,1);ctx.fillRect(W-6,y+8,4,1)}
   TREES.forEach(([x,y])=>spr(PALM,x,y,2,PPAL));
+  /* たおした ボスは ともだちに なって ついてくる（まだの子は かげだけ） */
+  BOSSES.forEach((b,i)=>{
+    const sp=BSPR[b.spr],x=128-BOSSES.length*9+i*18+1,hop=beaten(i)?(((frame+i*9)>>4)%2):0,y=137-hop;
+    ctx.fillStyle='rgba(0,60,20,.35)';ctx.fillRect(x+2,153,12,2);
+    if(beaten(i))spr(sp.rows,x,y,1,sp.pal);
+    else{const dk={};for(const k in sp.pal)dk[k]='#0a7a38';spr(sp.rows,x,y,1,dk)}
+  });
   spr(HERO,112,100+((frame>>5)%2),2);
   if(bird)spr(BIRD,146,96+((frame>>3)%2)*2,2);
 }
