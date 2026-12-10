@@ -22,7 +22,7 @@ a{color:#fcd800}
 </style>
 </head>
 <body>
-<canvas id="cv" width="256" height="240" tabindex="0" aria-label="あそび島。やじるしキーで うごかし、エンターで きめます。がめんを タップしても えらべます。"></canvas>
+<canvas id="cv" width="512" height="480" tabindex="0" aria-label="あそび島。やじるしキーで うごかし、エンターで きめます。がめんを タップしても えらべます。"></canvas>
 <div class="below">
   <details>
     <summary>おとなの人へ</summary>
@@ -39,8 +39,9 @@ a{color:#fcd800}
 <script>
 "use strict";
 const W=256,H=240,BASE='https://heino-naka.github.io/',SAVE='asobi_jima_rpg_v1';
-const cv=document.getElementById('cv');let ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
-const FONT='12px "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Meiryo",sans-serif';
+/* なかみは 256×240 の ざひょうで かき、じっさいは 2ばいの こまかさで ひょうじする */
+const RES=2;const cv=document.getElementById('cv');let ctx=cv.getContext('2d');ctx.setTransform(RES,0,0,RES,0,0);ctx.imageSmoothingEnabled=false;
+const FONT=(12*2)+'px "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Meiryo",sans-serif';
 const C={white:'#fcfcfc',yellow:'#fcd800',gray:'#a4a4a4',green:'#58d854',red:'#f83800',orange:'#fc9838'};
 const DEMO=/[?&]demo/.test(location.search);
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -55,15 +56,15 @@ function glyph(s,col){
   const key=col+s;let c=GC.get(key);if(c)return c;
   if(GC.size>800)GC.clear();
   c=document.createElement('canvas');let g=c.getContext('2d');g.font=FONT;
-  c.width=Math.max(1,Math.ceil(g.measureText(s).width)+2);c.height=15;
-  g=c.getContext('2d');g.font=FONT;g.textBaseline='top';g.fillStyle='#fff';g.fillText(s,1,1);
+  c.width=Math.max(2,Math.ceil(g.measureText(s).width/2)*2+4);c.height=30;
+  g=c.getContext('2d');g.font=FONT;g.textBaseline='top';g.fillStyle='#fff';g.fillText(s,2,2);
   const d=g.getImageData(0,0,c.width,c.height),p=d.data,[r,gr,b]=rgb(col);
-  for(let i=0;i<p.length;i+=4){const on=p[i+3]>=60;p[i]=r;p[i+1]=gr;p[i+2]=b;p[i+3]=on?255:0}
+  for(let i=0;i<p.length;i+=4){const on=p[i+3]>=100;p[i]=r;p[i+1]=gr;p[i+2]=b;p[i+3]=on?255:0}
   g.putImageData(d,0,0);GC.set(key,c);return c;
 }
-function txt(s,x,y,col){ctx.drawImage(glyph(String(s),col||C.white),x,y)}
-function txtR(s,xr,y,col){const g=glyph(String(s),col||C.white);ctx.drawImage(g,xr-g.width,y)}
-function txtBig(s,cx,y,col,k){const g=glyph(String(s),col||C.white);ctx.drawImage(g,Math.round(cx-g.width*k/2),y,g.width*k,g.height*k)}
+function txt(s,x,y,col){const g=glyph(String(s),col||C.white);ctx.drawImage(g,x,y,g.width/2,g.height/2)}
+function txtR(s,xr,y,col){const g=glyph(String(s),col||C.white);ctx.drawImage(g,xr-g.width/2,y,g.width/2,g.height/2)}
+function txtBig(s,cx,y,col,k){const g=glyph(String(s),col||C.white);ctx.drawImage(g,Math.round(cx-g.width*k/4),y,g.width*k/2,g.height*k/2)}
 
 /* ===== まど・カーソル ===== */
 function win(x,y,w,h){
@@ -606,16 +607,16 @@ function titleGlyph(s,size){
   const key=s+size;if(TG.has(key))return TG.get(key);
   const f='bold '+size+'px "BIZ UDPGothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP","Meiryo",sans-serif';
   const m=document.createElement('canvas');let g=m.getContext('2d');g.font=f;
-  const w=Math.ceil(g.measureText(s).width)+8,h=size+10;m.width=w;m.height=h;g=m.getContext('2d');
-  g.font=f;g.textBaseline='top';g.fillStyle='#fff';g.fillText(s,4,4);
+  const w=Math.ceil(g.measureText(s).width/2)*2+16,h=size+20;m.width=w;m.height=h;g=m.getContext('2d');
+  g.font=f;g.textBaseline='top';g.fillStyle='#fff';g.fillText(s,8,8);
   const src=g.getImageData(0,0,w,h).data,on=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&src[(y*w+x)*4+3]>=110;
   const o=document.createElement('canvas');o.width=w;o.height=h;const og=o.getContext('2d'),d=og.createImageData(w,h),p=d.data;
   const put=(i,c)=>{p[i]=c[0];p[i+1]=c[1];p[i+2]=c[2];p[i+3]=255};
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
     const i=(y*w+x)*4;
     if(on(x,y))put(i,y<h*.55?[252,224,64]:[252,168,0]);
-    else if(on(x-2,y-2))put(i,[200,76,12]);
-    else{let n=false;for(let a=-2;a<=2&&!n;a++)for(let b=-2;b<=2;b++)if(Math.abs(a)+Math.abs(b)<=3&&on(x+a,y+b)){n=true;break}if(n)put(i,[0,0,0])}
+    else if(on(x-4,y-4)||on(x-3,y-3))put(i,[200,76,12]);
+    else{let n=false;for(let a=-4;a<=4&&!n;a++)for(let b=-4;b<=4;b++)if(a*a+b*b<=16&&on(x+a,y+b)){n=true;break}if(n)put(i,[0,0,0])}
   }
   og.putImageData(d,0,0);TG.set(key,o);return o;
 }
@@ -632,7 +633,7 @@ function drawTitle(){
   spr(HERO,112,96+((frame>>5)%2),2);
   win(24,10,208,80);
   txt('へいなかの',101,18,C.white);
-  const g=titleGlyph('あそび島',34);ctx.drawImage(g,Math.round(128-g.width/2),36);
+  const g=titleGlyph('あそび島',68);ctx.drawImage(g,Math.round(128-g.width/4),36,g.width/2,g.height/2);
   win(64,206,128,28);
   if(frame%50<34)txt('▶ はじめる',96,213,C.white);
   hits.push({x:0,y:0,w:W,h:H,fn:startGame});
@@ -681,7 +682,7 @@ function screenCRT(t){
   const u=t-.35,{x,y,w,h}=TVS,cx=x+w/2,cy=y+h/2;
   if(u<.15){const lw=Math.round(w*u/.15);ctx.fillStyle='#fcfcfc';ctx.fillRect(cx-lw/2,cy-1,lw,2);return}
   if(u<.35){const lh=Math.max(2,Math.round(h*(u-.15)/.2));ctx.fillStyle='#fcfcfc';ctx.fillRect(x,cy-lh/2,w,lh);return}
-  ctx.drawImage(scn,0,0,W,H,x,y,w,h);
+  ctx.drawImage(scn,0,0,W*RES,H*RES,x,y,w,h);
   const nz=Math.max(0,1-(u-.35)/.6);
   if(nz>0){for(let i=0;i<500*nz;i++){const v=Math.random()*255|0;ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(x+(Math.random()*w|0),y+(Math.random()*h|0),2,2)}}
   if(u<.5){ctx.globalAlpha=1-(u-.35)/.15;ctx.fillStyle='#fcfcfc';ctx.fillRect(x,y,w,h);ctx.globalAlpha=1}
@@ -689,7 +690,7 @@ function screenCRT(t){
 const ease=p=>p*p*(3-2*p);
 function drawIntro(){
   const t=intro.on?performance.now()/1000-intro.t0:0;
-  if(!scn){scn=document.createElement('canvas');scn.width=W;scn.height=H;tvc=document.createElement('canvas');tvc.width=W;tvc.height=H;for(const c of [scn,tvc])c.getContext('2d').imageSmoothingEnabled=false}
+  if(!scn){scn=document.createElement('canvas');tvc=document.createElement('canvas');for(const c of [scn,tvc]){c.width=W*RES;c.height=H*RES;const g=c.getContext('2d');g.setTransform(RES,0,0,RES,0,0);g.imageSmoothingEnabled=false}}
   if(intro.on)withCtx(scn.getContext('2d'),()=>drawIslandScene(.05,false));
   if(mode==='tv'){
     drawTVRoom(()=>intro.on&&screenCRT(t));
@@ -704,7 +705,7 @@ function drawIntro(){
       const z=ease(Math.min(1,(t-1.6)/.9));
       withCtx(tvc.getContext('2d'),()=>drawTVRoom(()=>screenCRT(t)));
       const sw=W+(TVS.w-W)*z,sh=H+(TVS.w*H/W-H)*z,sx=(TVS.x+TVS.w/2-sw/2)*z,sy=(TVS.y+TVS.h/2-sh/2)*z;
-      ctx.drawImage(tvc,sx,sy,sw,sh,0,0,W,H);
+      ctx.drawImage(tvc,sx*RES,sy*RES,sw*RES,sh*RES,0,0,W,H);
       if(z>=1){mode='fly';intro.f0=performance.now()/1000;SFX.wind()}
     }
   }else if(mode==='fly'){
