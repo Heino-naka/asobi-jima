@@ -76,3 +76,7 @@ GitHub Pages（Source：`main` / ルート）で公開しています。
 
 へいなか（公認心理師・元法務教官）
 https://heino-naka.github.io/
+
+## 島へのもどりかた
+
+各ゲームのタイトル／メニュー画面に「🏝️ あそび島へ」ボタンがあります。リンク先は `https://heino-naka.github.io/asobi-jima/?back=1` で、島はオープニングを飛ばして「おかえり！」から始まり、遊んだ成果（成長）を表示します。
