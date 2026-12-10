@@ -222,7 +222,9 @@ function firstMove(p,b){return p.spd+rnd(0,12)>=b.spd+rnd(0,12)}
 const S=Object.assign({name:'たびびと',sound:true,beat:[]},J(SAVE));
 if(!Array.isArray(S.beat))S.beat=[];
 let me=derive(readStats());
-let bird=false,mode=(()=>{try{return sessionStorage.getItem('asobi_intro')?'title':'tv'}catch(e){return 'tv'}})(),ci=0,ti=0,bi=0,msg=null,cf=null,talk=null,tunnel=null,B=null,hits=[],frame=0,shake=0,flash=null,tipI=Math.floor(Math.random()*TIPS.length);
+const BACK=/[?&]back=1/.test(location.search);
+try{if(BACK)history.replaceState(null,'',location.pathname)}catch(e){}
+let bird=false,mode=(()=>{if(BACK)return 'title';try{return sessionStorage.getItem('asobi_intro')?'title':'tv'}catch(e){return 'tv'}})(),ci=0,ti=0,bi=0,msg=null,cf=null,talk=null,tunnel=null,B=null,hits=[],frame=0,shake=0,flash=null,tipI=Math.floor(Math.random()*TIPS.length);
 function persist(){if(!DEMO)ls.set(SAVE,JSON.stringify(S))}
 const beaten=i=>S.beat.includes(i);
 const bossOpen=i=>i===0||beaten(i-1);
@@ -719,7 +721,7 @@ function drawTitle(){
   txt('へいなかの',101,18,C.white);
   const g=titleGlyph('あそび島',68);ctx.drawImage(g,Math.round(128-g.width/4),36,g.width/2,g.height/2);
   win(64,206,128,28);
-  if(frame%50<34)txt('▶ はじめる',96,213,C.white);
+  if(frame%50<34)txt(BACK?'▶ おかえり！':'▶ はじめる',BACK?94:96,213,C.white);
   hits.push({x:0,y:0,w:W,h:H,fn:startGame});
 }
 
