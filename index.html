@@ -267,51 +267,64 @@ const heroTier=()=>Math.min(9,Math.floor(((me&&me.lv)||1)/10));
 const HIMG={};
 function heroImg(t){return HIMG[t]||(HIMG[t]=drawHeroT(t))}
 function drawHeroT(t){
-  const P=PXC(32,32),SK=['#fcc8a0','#ffe0c4','#d89870'],HA=['#8a4a18','#b8742c','#5a2c08'],
+  const P=PXC(48,48),SK=['#fcc8a0','#ffe0c4','#d89870'],HA=['#8a4a18','#b8742c','#5a2c08'],
     GD=['#f0c030','#fff078','#b88410'],BR=['#8a5a2a','#b88444','#5a3810'],
-    IR=['#a8b4c4','#e0e8f0','#707c8c'],ST=['#c8d8e8','#f4fbff','#8a9cb4'];
+    IR=['#a8b4c4','#e0e8f0','#707c8c'],ST=['#c8d8e8','#f4fbff','#8a9cb4'],
+    CAP=['#f8d030','#fff078','#c09010'],SHIRT=['#f08040','#ff9c60','#c0582a'],PANTS=['#3a62e8','#6a8aff','#2440a8'];
   const gold=t>=8,metal=t>=5?ST:IR,armor=gold?GD:metal;
   const capeP=t>=9?['#e8f0ff','#fff','#9ab0e8']:t>=7?['#8038c8','#b068f0','#58208c']:t>=5?['#d02838','#f86070','#901828']:['#3858d0','#6888f8','#223890'];
   /* マント（うしろ） */
-  if(t>=3){P.ell(16,24,t>=7?12:10.5,t>=7?9:8.5,capeP);if(t>=9){P.tri(6,22,2,31,10,30,capeP[0]);P.tri(26,22,30,31,22,30,capeP[0])}}
+  if(t>=3){const w=t>=7?3:0;
+    P.tri(14-w,23,34+w,23,7-w,45,capeP[0]);P.tri(34+w,23,41+w,45,7-w,45,capeP[0]);
+    P.line(19,27,15-w,44,capeP[2]);P.line(29,27,33+w,44,capeP[2]);P.line(24,30,24,44,capeP[1]);
+    if(t>=9){P.tri(7,30,2,46,12,45,capeP[0]);P.tri(41,30,46,46,36,45,capeP[0])}
+    if(t>=6)P.line(7-w,45,41+w,45,GD[0],2);
+  }
   /* あし・くつ */
-  const pants=['#3a62e8','#6a8aff','#2440a8'],boot=t>=6?GD:t>=4?metal:BR;
-  P.ell(13,27.5,2.5,3.5,pants);P.ell(19,27.5,2.5,3.5,pants);
-  if(t>=1){P.ell(13,29.5,3,2.5,boot);P.ell(19,29.5,3,2.5,boot)}else{P.ell(13,30,3,1.8,BR);P.ell(19,30,3,1.8,BR)}
-  /* ぶき（ぬののうしろ） */
-  const hx=23;
-  if(t===2){P.line(24,11,24,30,BR[0],1);P.ell(24,9.5,2,2,['#48d868','#a8ffb8','#28a048'])}
+  const boot=t>=4?['#6a4a2a','#8a6a44','#4a2e18']:BR;
+  P.ell(20,40,3.7,6,PANTS);P.ell(28,40,3.7,6,PANTS);
+  P.ell(20,45,4.6,2.7,boot);P.ell(28,45,4.6,2.7,boot);
+  if(t>=1){P.ell(20,42.5,3.9,2.4,boot);P.ell(28,42.5,3.9,2.4,boot)}
+  if(t>=6){P.rect(16,41,9,1,GD[0]);P.rect(24,41,9,1,GD[0])}
+  /* ぶき */
+  if(t===2){P.line(37,18,37,46,BR[0],2);P.ell(37,15,3,3,['#48d868','#a8ffb8','#28a048'])}
   if(t>=3){
-    const bl=t>=8?'#fffbe0':t>=7?'#fff6a0':t>=5?'#bfeaff':'#dce4ec',top=t>=8?3:t>=5?9:13;
-    P.rect(hx,top,2,25-top,bl);P.rect(hx,top,1,25-top,'#fff');P.tri(hx,top,hx+2,top,hx+1,top-2,bl);
-    P.rect(hx-2,25,6,1,GD[0]);P.rect(hx,26,2,2,BR[0]);
+    const bl=t>=8?'#fffbe0':t>=7?'#fff6a0':t>=5?'#bfeaff':'#dce4ec',top=t>=8?8:t>=5?15:21;
+    P.rect(33,top,3,36-top,bl);P.rect(33,top,1,36-top,'#fff');P.tri(33,top,36,top,34.5,top-3,bl);
+    P.rect(30,36,9,2,GD[0]);P.rect(33,38,3,4,BR[0]);
   }
   /* どうたい */
-  const body=t>=8?GD:t>=5?ST:t>=4?IR:t>=2?['#38a848','#68d878','#207830']:['#f08040','#ff9c60','#c0582a'];
-  P.ell(16,21,6.5,5.5,body);
-  P.ell(9,21,2.5,5,t>=4?armor:['#f08040','#ff9c60','#c0582a']);P.ell(23,21,2.5,5,t>=4?armor:['#f08040','#ff9c60','#c0582a']);
-  P.ell(9,26,2,2,SK);P.ell(23,26,2,2,SK);
-  if(t>=2){P.rect(10,22,12,2,t>=6?GD[0]:BR[0]);P.rect(15,22,2,2,GD[1])}
-  if(t>=6){P.ell(9.5,16.5,t>=7?3.5:3,t>=7?3:2.5,GD);P.ell(22.5,16.5,t>=7?3.5:3,t>=7?3:2.5,GD)}
-  if(t>=1&&t<=3){P.rect(12,15,8,2,['#e03030']);P.rect(19,16,2,5,'#e03030');P.rect(19,19,2,1,'#a01818')}
+  const body=t>=8?GD:t>=5?ST:t>=4?IR:t>=2?['#38a848','#68d878','#207830']:SHIRT,sleeve=t>=4?armor:SHIRT;
+  P.ell(24,31,8.8,8.2,body);P.ell(24,26,10.5,3.6,body);
+  P.ell(14,30,3,7.5,sleeve);P.ell(34,30,3,7.5,sleeve);
+  P.ell(14,38,2.4,2.4,SK);P.ell(34,39,2.4,2.4,SK);
+  if(t>=2&&t<4)P.tri(21,23,27,23,24,27.5,SHIRT[0]);
+  if(t>=4){P.line(24,24,24,35,armor[2]);P.rect(18,28,13,1,armor[2])}
+  if(t>=2){P.rect(16,35,17,2,t>=6?GD[0]:BR[0]);P.rect(22,35,5,2,GD[1])}
+  if(t>=6){P.ell(14,25,t>=7?5.4:4.6,t>=7?4.2:3.6,GD);P.ell(34,25,t>=7?5.4:4.6,t>=7?4.2:3.6,GD)}
+  if(t>=1&&t<=3){P.ell(24,23,7,2.4,['#e03030','#ff6060','#a01818']);P.rect(28,23,3,8,'#e03030');P.rect(28,29,3,2,'#a01818')}
   /* あたま */
-  P.ell(16,10,6,6,SK);
-  if(t<4)P.ell(16,8,6.8,4.5,HA,{y1:9});
-  if(t<4){P.ell(16,6.5,7,3.5,['#f8d030','#fff078','#c09010'],{y1:8});P.rect(9,8,14,1,'#c09010');P.rect(8,9,6,1,'#c09010');
-    if(t===3)P.line(21,5,25,2,'#e04040',2)}
-  else{
-    const hp=gold?GD:metal;P.ell(16,7,7,5.5,hp,{y1:9});P.rect(9,9,14,1,hp[2]);P.rect(15,9,2,3,hp[2]);
-    if(t>=8){P.tri(9,7,2,2,8,11,'#fff');P.tri(23,7,30,2,24,11,'#fff')}
-    P.ell(16,2.5,2,3,t>=6?GD:['#d83030','#ff6060','#a01818']);
+  P.rect(22,22,5,3,SK[2]);
+  P.ell(24,14,8.6,9.5,SK);
+  if(t<4){
+    P.ell(24,12,9,6.5,HA,{y1:13});P.rect(15,13,2,6,HA[0]);P.rect(32,13,2,6,HA[0]);
+    P.ell(24,9.5,9.6,5.5,CAP,{y1:12});P.rect(14,12,20,2,CAP[2]);P.rect(11,13,9,1,CAP[2]);
+    if(t===3)P.line(32,8,38,3,'#e04040',3);
+  }else{
+    const hp=gold?GD:metal;
+    P.ell(24,10,9.8,7.5,hp,{y1:13});P.rect(14,12,20,2,hp[2]);P.rect(23,13,3,6,hp[2]);
+    if(t>=8){P.tri(14,10,3,4,13,15,'#fff');P.tri(14,13,2,11,13,18,'#e8f0ff');P.tri(34,10,45,4,35,15,'#fff');P.tri(34,13,46,11,35,18,'#e8f0ff')}
+    P.ell(24,3.5,2.6,4,t>=6?GD:['#d83030','#ff6060','#a01818']);
   }
   /* たて */
-  if(t>=4){const sh=t>=7?GD:t>=5?ST:IR;P.ell(5.5,22,3.5,4.5,sh);P.rect(5,19,1,7,t>=7?'#3070e0':'#d83030');P.rect(3,22,5,1,t>=7?'#3070e0':'#d83030');}
-  /* ぶきの て */
-  if(t>=3)P.ell(23,26,2,2,SK);
+  if(t>=4){const sh=t>=7?GD:t>=5?ST:IR,em=t>=7?'#3070e0':'#d83030';P.ell(9,32,5.3,7,sh);P.rect(8,27,2,10,em);P.rect(5,31,8,2,em)}
   P.outline();
   /* かお */
-  P.rect(13,10,2,2,DK);P.rect(18,10,2,2,DK);P.px(13,10,'#fff');P.px(18,10,'#fff');
-  P.px(15,14,'#c05840');P.px(16,14,'#c05840');P.px(11,12,'#f8909c');P.px(21,12,'#f8909c');
+  P.rect(19,15,3,4,DK);P.rect(27,15,3,4,DK);P.px(19,15,'#fff');P.px(27,15,'#fff');P.px(20,17,'#5a3a48');P.px(28,17,'#5a3a48');
+  if(t<4){P.rect(17,14,5,1,'#5a2c08');P.rect(27,14,5,1,'#5a2c08')}
+  P.ell(16.8,20.5,2,1.2,'#f8a0a8');P.ell(31.2,20.5,2,1.2,'#f8a0a8');
+  P.rect(22,22,5,1,'#b04830');P.px(21,21,'#b04830');P.px(27,21,'#b04830');P.px(23,23,'#e87868');P.px(24,23,'#e87868');P.px(25,23,'#e87868');
+  P.px(24,19,'#d89870');
   return P.c;
 }
 function drawHeroAt(x,y,sc){
