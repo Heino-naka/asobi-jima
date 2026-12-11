@@ -27,7 +27,7 @@ a{color:#fcd800}
   <details>
     <summary>おとなの人へ</summary>
     <p>各ゲームで遊ぶと、この島の主人公の「つよさ」が育ちます。ちから＝なわとび、すばやさ＝くりひろい、かしこさ＝あんざんレース、こころ＝気もちの森、じゅもん＝タイピング探検、きようさ＝おしりぺんぺん。</p>
-    <p>「ぼうけん」では、育てたつよさでボスに挑みます。ちから＝こうげき、すばやさ＝先に動く・よける、きようさ＝かいしんの一撃、じゅもん＝ひのこの威力、かしこさ＝MP、こころ＝いやしの量・ふんばり。負けても失うものはなく、苦手なボスには「どのしゅぎょうが効くか」のヒントが出ます。</p>
+    <p>「ぼうけん」では、育てたつよさでボスに挑みます。ちから＝こうげき、すばやさ＝先に動く・よける、きようさ＝かいしんの一撃、じゅもん＝ひのこの威力、かしこさ＝MP、こころ＝いやしの量・ふんばり。負けても失うものはなく、苦手なボスには「どのしゅぎょうが効くか」のヒントが出ます。ボスは10体と、最後に現れる「きのうの じぶん」（前に勝ったときの自分より少し強い影。成長した分だけ勝てます）がいます。すべてのゲームをやり込むと、レベルは99に近づきます。</p>
     <p>最初にテレビのスイッチを入れる演出があります（同じタブで2回目からは、とばしてタイトルから始まります。演出中にタップするとスキップできます）。</p>
     <p>登録はいりません。つよさは、同じ端末・同じブラウザに残っている各ゲームの記録から計算しています。記録を外へ送ることはありません。</p>
     <p>音が出ないときは、「おと」がONか、端末の音量を確認してください。iPhoneでは消音スイッチがONだと鳴らないことがあります。</p>
@@ -179,7 +179,75 @@ const BOSS_DRAW={
   P.px(15,11,'#bfe8ff');P.px(28,10,'#bfe8ff');P.px(17,8,'#fff');P.px(26,7,'#fff');
   P.ell(11,26,3,3,'#fff');P.rect(10,26,2,3,DK);P.px(10,26,'#fff');
   P.line(5,32,13,35,DK);P.ell(9,30,2,1.3,'#ff9cb0');
+  return P.c},
+ GHOST(){const P=PXC(48,48),G=['#cfc6f4','#f2eeff','#9488cc'],CL=['#8a90a8','#b8bed0','#5e647c'];
+  P.ell(24,5,9,3.5,CL);P.ell(16,7,5,3,CL);P.ell(32,7,5,3,CL);
+  P.ell(24,25,14,15,G);P.ell(14,40,4.5,4.5,G);P.ell(24,42,4.5,5,G);P.ell(34,40,4.5,4.5,G);
+  P.ell(9,30,3,6,G);P.ell(39,30,3,6,G);
+  P.outline();
+  P.ell(18,22,3.5,4,'#fff');P.ell(30,22,3.5,4,'#fff');P.rect(18,23,2,3,DK);P.rect(30,23,2,3,DK);P.px(18,23,'#fff');P.px(30,23,'#fff');
+  P.line(13,18,21,20,DK);P.line(35,18,27,20,DK);
+  P.px(17,27,'#6ab8ff');P.px(17,28,'#6ab8ff');P.px(17,29,'#9ad4ff');P.px(31,28,'#6ab8ff');P.px(31,29,'#6ab8ff');P.px(31,30,'#9ad4ff');
+  P.px(21,32,DK);P.px(22,31,DK);P.rect(23,31,3,1,DK);P.px(26,32,DK);
+  P.px(12,13,'#9ad4ff');P.px(20,12,'#9ad4ff');P.px(26,14,'#9ad4ff');P.px(33,12,'#9ad4ff');
+  return P.c},
+ MAGMA(){const P=PXC(48,48),RK=['#7a4634','#a8644a','#4a281c'],FL=['#ff8a1e','#ffd24a','#d84a0c'];
+  P.tri(14,12,12,2,19,8,FL[0]);P.tri(20,10,23,0,27,8,FL[1]);P.tri(28,9,35,1,33,12,FL[0]);P.tri(33,12,41,5,36,15,FL[1]);
+  P.ell(17,43,6,4,RK);P.ell(31,43,6,4,RK);
+  P.ell(7,29,5,9,RK);P.ell(41,29,5,9,RK);P.ell(7,39,5.5,4.5,RK);P.ell(41,39,5.5,4.5,RK);
+  P.ell(24,30,14,13,RK);P.ell(24,15,10,8.5,RK);
+  P.outline();
+  P.line(24,22,20,28,FL[0],2);P.line(20,28,26,34,FL[0],2);P.line(26,34,22,40,FL[0],2);
+  P.line(13,26,16,31,FL[0]);P.line(35,25,31,31,FL[0]);P.line(7,24,9,30,FL[1]);P.line(41,24,39,30,FL[1]);
+  P.line(15,9,22,13,DK,2);P.line(33,9,26,13,DK,2);
+  P.rect(18,14,4,3,'#ffe84a');P.rect(27,14,4,3,'#ffe84a');P.rect(20,15,2,2,DK);P.rect(27,15,2,2,DK);
+  P.rect(19,20,11,3,DK);P.rect(20,21,9,1,FL[1]);P.px(21,20,'#fff');P.px(24,20,'#fff');P.px(27,20,'#fff');
+  P.px(4,12,'#fff');P.px(3,8,'#ddd');P.px(44,12,'#fff');P.px(45,8,'#ddd');P.px(10,4,'#eee');P.px(39,3,'#eee');
+  return P.c},
+ KUSA(){const P=PXC(48,48),PE=['#d8a0e8','#f6d4ff','#a870c0'],LF=['#58b848','#88e068','#388830'],CE=['#f8e078','#fff4b0','#d0b030'];
+  P.ell(24,38,4,10,LF);P.ell(11,39,8,3.5,LF);P.ell(37,40,8,3.5,LF);P.ell(24,45,6,2.5,LF);
+  [[24,6,5,5],[11,10,6,5],[37,10,6,5],[6,20,5,6],[42,20,5,6],[11,29,6,4.5],[37,29,6,4.5],[24,29,6,4.5]].forEach(a=>P.ell(a[0],a[1],a[2],a[3],PE));
+  P.ell(24,18,12,11,CE);
+  P.outline();
+  P.line(15,17,21,18,DK,2);P.line(27,18,33,17,DK,2);P.px(16,19,DK);P.px(32,19,DK);
+  P.ell(24,25,2.5,3,DK);P.px(24,26,'#f06080');
+  P.ell(13,23,2.5,1.5,'#ffa0b8');P.ell(35,23,2.5,1.5,'#ffa0b8');
+  P.rect(37,4,4,1,'#fff');P.px(40,5,'#fff');P.px(39,6,'#fff');P.rect(38,7,4,1,'#fff');
+  P.rect(43,0,3,1,'#cfe');P.px(45,1,'#cfe');P.rect(43,2,3,1,'#cfe');
+  [[4,6],[9,2],[3,30],[44,32],[2,14],[46,28],[30,3]].forEach(a=>{P.px(a[0],a[1],'#ffe84a');P.px(a[0]+1,a[1],'#fff4b0')});
+  return P.c},
+ FEAR(){const P=PXC(48,48),DKP=['#3a2a5a','#5e4e96','#1e1438'];
+  P.ell(10,42,3.5,4.5,DKP);P.ell(18,44,3.5,4.5,DKP);P.ell(30,44,3.5,4.5,DKP);P.ell(38,42,3.5,4.5,DKP);P.ell(24,43,3,4,DKP);
+  P.ell(24,25,17,18,DKP);P.ell(10,10,3,4,DKP);P.ell(38,9,3,5,DKP);P.ell(24,5,3,4,DKP);
+  P.outline('#8a60e0');
+  P.ell(24,21,6,6,'#fff');P.ell(24,22,3,4,'#d8e000');P.rect(24,20,1,5,DK);
+  [[14,17,2.5],[34,16,2.5],[15,28,2],[33,29,2],[24,33,2],[20,12,1.8],[29,11,1.8],[11,23,1.6],[37,23,1.6]].forEach(a=>{P.ell(a[0],a[1],a[2],a[2],'#fff');P.px(Math.round(a[0]),Math.round(a[1]),DK)});
+  P.px(8,5,'#8a60e0');P.px(40,4,'#8a60e0');P.px(24,1,'#8a60e0');
+  return P.c},
+ KING(){const P=PXC(48,48),CP=['#5a5a7a','#8a8aa8','#34344a'],SK=['#b8b8c8','#e0e0ec','#8a8a9c'],GD=['#f0c030','#fff078','#b88410'];
+  P.ell(24,36,21,11,['#4a3a6a','#6e5e9a','#2a1e44']);P.ell(24,31,13,13,CP);
+  P.line(41,16,43,44,'#8a6a3a',2);P.ell(41,14,3.5,3.5,['#9a9ab0','#d0d0e0','#6a6a80']);
+  P.ell(24,15,8.5,8.5,SK);
+  P.rect(16,5,16,4,GD[0]);P.tri(16,5,16,0,19,5,GD[0]);P.tri(22,5,24,-1,26,5,GD[0]);P.tri(29,5,32,0,32,5,GD[0]);
+  P.px(24,2,'#d83030');
+  P.outline();
+  P.line(18,15,22,15,DK,2);P.line(27,15,31,15,DK,2);P.px(21,17,'#6a6a80');P.px(28,17,'#6a6a80');
+  P.line(15,12,21,13,DK);P.line(33,12,27,13,DK);
+  P.rect(21,21,6,1,DK);P.px(20,22,DK);P.px(27,22,DK);
+  P.rect(12,25,4,2,GD[0]);P.rect(32,25,4,2,GD[0]);
+  P.rect(22,28,4,3,GD[0]);P.px(23,29,'#d83030');
+  P.px(6,40,'#9a9ab0');P.px(7,41,'#9a9ab0');P.px(40,42,'#9a9ab0');
+  return P.c},
+ SHADOW(){const P=PXC(48,48),SD=['#2a1e48','#4a3a78','#161028'];
+  P.ell(20,42,4.5,5,SD);P.ell(28,42,4.5,5,SD);
+  P.ell(24,30,10,11,SD);P.ell(12,31,3,9,SD);P.ell(36,31,3,9,SD);
+  P.ell(24,14,8,8.5,SD);P.ell(24,7,8.5,4,['#3a2a5a','#5a4a8a','#1e1438'],{y1:9});P.rect(15,9,18,1,'#1e1438');
+  P.outline('#9a6aff');
+  P.rect(19,14,4,2,'#ffe060');P.rect(26,14,4,2,'#ffe060');P.px(21,14,'#fff');P.px(28,14,'#fff');
+  P.rect(22,20,5,1,'#9a6aff');
+  [[6,10],[42,12],[8,36],[41,38],[4,24]].forEach(a=>P.px(a[0],a[1],'#9a6aff'));
   return P.c}
+
 };
 const BIMG={};
 const bossImg=k=>BIMG[k]||(BIMG[k]=BOSS_DRAW[k]());
@@ -257,12 +325,14 @@ function drawHeroAt(x,y,sc){
   }
 }
 /* なかま（ひろばで ばらばらに あそぶ） */
-const NAKAMA=[[74,130,0],[156,134,0],[84,98,1],[166,98,0],[44,104,0]];
+const NAKAMA=[[66,128],[158,128],[84,98],[162,96],[50,106],[188,106],[32,132],[186,132],[28,92],[212,98],[214,130]];
 function drawNakama(){
-  const t=performance.now(),list=BOSSES.map((b,i)=>{
-    const nk=NAKAMA[i],f=b.spr==='WIND',dx=Math.round(Math.sin(t/900+i*2.3)*2),
+  const t=performance.now(),nx=BOSSES.findIndex((b,i)=>bossOpen(i)&&!beaten(i)),list=[];
+  BOSSES.forEach((b,i)=>{
+    if(!beaten(i)&&i!==nx)return;
+    const nk=NAKAMA[i],f=b.spr==='WIND'||b.spr==='GHOST',dx=Math.round(Math.sin(t/900+i*2.3)*2),
       dy=f?Math.round(Math.sin(t/420+i)*3):(Math.sin(t/230+i*2.1)>.82?-2:0);
-    return {k:b.spr,i,x:nk[0]+dx,y:nk[1]+dy,by:nk[1]+24,flip:b.spr==='WHALE'};
+    list.push({k:b.spr,i,x:nk[0]+dx,y:nk[1]+dy,by:nk[1]+24,flip:b.spr==='WHALE'});
   });
   const HY=90,draw=n=>{
     const img=beaten(n.i)?bossImg(n.k):bossSil(n.k);
@@ -285,30 +355,43 @@ const STATS=[
   {k:'kotoba',n:'じゅもん',g:'タイピング'},
   {k:'kiyousa',n:'きようさ',g:'ぺんぺん'}];
 const ZERO={chikara:0,subayasa:0,kashikosa:0,kokoro:0,kotoba:0,kiyousa:0};
-const TITLES=[[1,'たびだちの こ'],[4,'みならい'],[8,'がんばりや'],[15,'しゅぎょうしゃ'],[25,'たつじん'],[40,'めいじん'],[60,'でんせつの こ']];
+const TITLES=[[1,'たびだちの こ'],[4,'みならい'],[8,'がんばりや'],[15,'しゅぎょうしゃ'],[25,'たつじん'],[40,'めいじん'],[60,'でんせつの こ'],[80,'しまの たいしょう'],[95,'でんせつの えいゆう']];
 const OLD_TYPING={'08302':'ibkm_typing_v1','08236':'omitama_typing_v1','08216':'kasama_typing_v1','08202':'hitachi_typing_v1','08205':'ishioka_typing_v1'};
+/* ===== せいちょうの ものさし（ぜんぶの ゲームを やりこむと 6つとも 99 に ちかづく） =====
+   ちから：なわとびの かいすう＋けんてい／すばやさ：くりひろいの かいすう／かしこさ：あんざん7ステージ★3
+   こころ：気もちの森 27話＋しょうしょ＋ほんもの3／じゅもん：まちの タイピング きろく／きようさ：ぺんぺんの ハイスコア */
+const STAT_V=2;
+const TUNE={jump:5,exam:2,play:.6,anzanMax:91,kokoroMax:95,pen:160,penHidden:8,div:5.9};
+function ratchet(st){
+  if(DEMO)return st;
+  if(S.hiV!==STAT_V){S.hi={};S.hiV=STAT_V}
+  const hi=S.hi||(S.hi={});let ch=false;
+  for(const k in st){if(st[k]>(hi[k]||0)){hi[k]=st[k];ch=true}else st[k]=hi[k]}
+  if(ch)persist();
+  return st;
+}
 function readStats(){
   if(DEMO)return {chikara:18,subayasa:9,kashikosa:31,kokoro:12,kotoba:22,kiyousa:26};
   const m=J('mor_ultimate_v2');
-  const chikara=cap(Math.sqrt((+m.lifetimeJumps||0)/5)+(m.passedExams||[]).length*3);
-  const subayasa=cap(Math.sqrt(+ls.get('maron_kuri_n_caught')||0)+(+ls.get('maron_kuri_n_plays')||0));
+  const chikara=cap(Math.sqrt((+m.lifetimeJumps||0)/TUNE.jump)+(m.passedExams||[]).length*TUNE.exam);
+  const subayasa=cap((+ls.get('maron_kuri_n_plays')||0)*TUNE.play+Math.sqrt(+ls.get('maron_kuri_n_caught')||0));
   const st=J('dekita_anzan_v1').stages||{};let ka=0;
   for(const id in st){const s=st[id]||{};if(s.best!=null||s.bestReach>0)ka+=1;ka+=Math.min(3,+s.clears||0)*4}
   const km=J('kimochi-no-mori');let n=0;
   for(const id in (km.done||{})){const v=km.done[id];n+=Array.isArray(v)?v.length:(v?1:0)}
-  const kokoro=cap(n*3+(km.certSeen?5:0)+(Array.isArray(km.real)?km.real.filter(Boolean).length*3:0));
+  const kok=n*3+(km.certSeen?5:0)+(Array.isArray(km.real)?km.real.filter(Boolean).length*3:0);
   const best={},add=(c,b)=>{best[c]=Math.max(best[c]||0,+b||0)};
   const tw=J('ibaraki_typing_map_v1').towns||{};for(const c in tw)add(c,tw[c]&&tw[c].best);
   for(const c in OLD_TYPING){const s=J(OLD_TYPING[c]);const b=Math.max(0,...Object.values(s.best||{}).map(Number).filter(isFinite));if(s.played||b>0)add(c,b)}
   let ko=0;for(const c in best)ko+=2+Math.floor(Math.min(best[c],12000)/1000);
-  /* おしりぺんぺん：ハイスコア（8000点で かくし ステージ） */
+  /* おしりぺんぺん（ももぺんぺん）：ハイスコア。8000点で かくし ステージ */
   const hs=+ls.get('butt_high_score_v3')||0,hid=ls.get('butt_hidden_unlocked_v3')==='true';
-  const kiyousa=cap(hs>0?2+Math.sqrt(hs)/2+(hid?5:0):0);
-  return {chikara,subayasa,kashikosa:cap(ka),kokoro,kotoba:cap(ko),kiyousa};
+  const kiyousa=cap(hs>0?hs/TUNE.pen+(hid?TUNE.penHidden:0):0);
+  return ratchet({chikara,subayasa,kashikosa:cap(ka*99/TUNE.anzanMax),kokoro:cap(kok*99/TUNE.kokoroMax),kotoba:cap(ko),kiyousa});
 }
 function derive(st){
   const total=STATS.reduce((a,s)=>a+(st[s.k]||0),0);
-  const lv=Math.min(99,1+Math.floor(total/6));
+  const lv=Math.min(99,1+Math.floor(total/TUNE.div));
   let title=TITLES[0][1];for(const t of TITLES)if(lv>=t[0])title=t[1];
   return {st,lv,title,hp:20+Math.round(st.chikara*1.5+st.kokoro*1.2),mp:4+Math.floor(st.kashikosa+st.kotoba*.8)};
 }
@@ -343,19 +426,50 @@ const BOSSES=[
  {n:'つむじかぜ ピュー',spr:'WIND',lv:13,hp:110,atk:8,def:6,spd:40,ev:.25,twice:true,
   hint:['はやくて よけられる…。','すばやさと きようさを','きたえよう。'],train:'subayasa',
   real:['かぜを かんじに','そとへ でてみよう。','どっちから ふいてる？']},
- {n:'かみなりドラゴン',spr:'DRAGON',lv:18,hp:170,atk:15,def:12,spd:22,ev:.05,charge:true,
+ {n:'かみなりドラゴン',spr:'DRAGON',lv:18,hp:170,atk:15,def:12,spd:22,ev:.05,charge:true,big:'かみなり',
   hint:['いきを すいこんだら','「まもる」で ふせごう。','こころで いやしも つよく なる。'],train:'kokoro',
   real:['こわい ときは しんこきゅう。','3かい ゆっくり','いきを すってみよう。']},
- {n:'島の ぬし くじら',spr:'WHALE',lv:28,hp:250,atk:23,def:16,spd:26,ev:.05,charge:true,twice:true,
+ {n:'島の ぬし くじら',spr:'WHALE',lv:28,hp:250,atk:23,def:16,spd:26,ev:.05,charge:true,twice:true,big:'おおなみ',
   hint:['ぜんぶの つよさが','ひつようだ。いろんな','しゅぎょうを してみよう。'],train:null,
-  real:['ここまで これたのは','まいにちの しゅぎょうの おかげ。','おうちの 人に はなしてみよう。']}];
+  real:['ここまで これたのは','まいにちの しゅぎょうの おかげ。','おうちの 人に はなしてみよう。']},
+ {n:'くよくよゴースト',spr:'GHOST',lv:38,hp:250,atk:25,def:10,spd:45,ev:.3,regen:.04,
+  hint:['すりぬけて すぐ','かいふくしてしまう。','じゅもんで いっきに！','きようさも ちからに なるよ。'],train:'kotoba',
+  real:['くよくよ したら','「じゃあ どうしよう？」と','1つだけ かんがえてみよう。']},
+ {n:'いらいらマグマ',spr:'MAGMA',lv:50,hp:220,atk:31,def:24,spd:30,ev:0,rage:1.3,charge:true,big:'ばくはつ',
+  hint:['おこらせるほど','つよく なる！','「まもる」と いやしで','たえよう。'],train:'kokoro',
+  real:['いらいら したら','6びょう ゆっくり','いきを はいてみよう。']},
+ {n:'めんどくさ',spr:'KUSA',lv:62,hp:450,atk:38,def:34,spd:20,ev:0,pollen:.5,
+  hint:['ねむく なる かふんに','ごようじん。','こころが つよいと','ふせげるよ。'],train:'kokoro',
+  real:['「めんどくさい」と おもったら','1ぷんだけ はじめてみよう。','はじめれば すすむよ。']},
+ {n:'ふあんの かげ',spr:'FEAR',lv:74,hp:500,atk:56,def:26,spd:50,ev:.2,drain:14,twice:true,
+  hint:['MPを すいとられる！','MPが おおいほど つよい。','かしこさを きたえよう。'],train:'kashikosa',
+  real:['ふあんな ときは','「いま できること」を','1つ かいてみよう。']},
+ {n:'あきらめの おう',spr:'KING',lv:85,hp:320,atk:108,def:30,spd:40,ev:.05,big:'ぜつぼうの いちげき',
+  phases:[{at:.66,set:{twice:true}},{at:.33,set:{charge:true,regen:.03}}],
+  hint:['すがたが だんだん','かわっていく。','ぜんぶの つよさで','のりこえよう。'],train:null,
+  real:['あきらめそうに なったら','「もう1かいだけ」と','つぶやいてみよう。']},
+ {n:'きのうの じぶん',spr:'SHADOW',lv:0,hp:1,atk:1,def:0,spd:0,ev:0,shadow:true,
+  hint:['さいごに かった ときより','すこし つよく なってから','また こよう。'],train:null,
+  real:['きのうの じぶんより','1ミリだけ すすめたら','それで じゅうぶん！']}];
 const SPELLS=[{n:'ひのこ',mp:3},{n:'いやし',mp:4}];
+const SH={m:1.1,first:.92,hp:2,atk:1.6};   /* きのうの じぶん：つよさ ばいりつ、はじめての ときの わりびき、HPと こうげきの ちょうせい */
 function power(me){
   const s=me.st;
   return {hp:me.hp,mp:me.mp,atk:5+s.chikara*.55,spell:8+s.kotoba*.6+s.kashikosa*.25,heal:12+s.kokoro*.8+s.kashikosa*.2,
     crit:.04+s.kiyousa*.004,spd:s.subayasa,dodge:.03+s.subayasa*.003,def:s.chikara*.12+s.kokoro*.12,
-    grit:.15+s.kokoro*.007,aim:s.kiyousa*.003};
+    grit:.15+s.kokoro*.007,aim:s.kiyousa*.003,resist:Math.min(.7,s.kokoro*.005+s.subayasa*.002)};
 }
+function shadowBoss(st,k){
+  const s={};for(const x in st)s[x]=Math.min(99,Math.round((st[x]||0)*k));
+  const d=derive(s),pw=power(d),base=BOSSES[BOSSES.length-1];
+  return Object.assign({},base,{hp:Math.round(pw.hp*SH.hp),atk:pw.atk*SH.atk,def:pw.def,spd:pw.spd,ev:pw.dodge,charge:true});
+}
+function effBoss(b,ratio){
+  if(!b.phases)return b;
+  let e=b;for(const ph of b.phases)if(ratio<=ph.at)e=Object.assign({},e,ph.set);
+  return e;
+}
+const phaseCount=(b,ratio)=>b.phases?b.phases.filter(ph=>ratio<=ph.at).length:0;
 function rollAttack(p,b){
   if(Math.random()<Math.max(0,b.ev-p.aim))return {miss:true,d:0};
   if(Math.random()<p.crit)return {crit:true,d:Math.max(1,Math.round(p.atk*1.6*rnd(.9,1.1)))};
@@ -363,17 +477,18 @@ function rollAttack(p,b){
 }
 function rollSpell(p){return Math.max(1,Math.round(p.spell*rnd(.85,1.15)))}
 function rollHeal(p){return Math.round(p.heal*rnd(.9,1.1))}
-function rollBoss(p,b,big,guard){
+function rollBoss(p,b,big,guard,ratio){
   if(!big&&Math.random()<p.dodge)return {miss:true,d:0};
-  let d=b.atk*(big?2:1)*rnd(.85,1.15)-p.def*.5;
+  let d=b.atk*(big?2:1)*rnd(.85,1.15)*(b.rage?1+(1-ratio)*b.rage:1)-p.def*.5;
   if(guard)d*=big?.35:.5;
   return {d:Math.max(1,Math.round(d))};
 }
+const pollenHit=(p,b,guard)=>Math.random()<b.pollen*(guard?.3:1)*(1-p.resist);
 function firstMove(p,b){return p.spd+rnd(0,12)>=b.spd+rnd(0,12)}
 /*CORE-END*/
 
 /* ===== じょうたい ===== */
-const S=Object.assign({name:'たびびと',sound:true,beat:[]},J(SAVE));
+const S=Object.assign({name:'たびびと',sound:true,beat:[],shadowSnap:null,shadowWins:0,hi:{},hiV:0},J(SAVE));
 if(!Array.isArray(S.beat))S.beat=[];
 let me=derive(readStats());
 const BACK=/[?&]back=1/.test(location.search);
@@ -571,7 +686,7 @@ function suggest(pi){
 function talkRec(){
   me=derive(readStats());
   const nb=BOSSES.findIndex((b,i)=>bossOpen(i)&&!beaten(i));
-  if(nb>=0&&me.lv>=BOSSES[nb].lv){
+  if(nb>=0&&!BOSSES[nb].shadow&&me.lv>=BOSSES[nb].lv){
     talkEnd();
     say([['「いまの きみなら',''+BOSSES[nb].n+'に','かてるかも しれない！」'],['「『ぼうけん』から','いどんでみよう。」']]);
     return;
@@ -594,8 +709,9 @@ function goPlace(pi){
 /* ===== たたかい ===== */
 function startBattle(i){
   me=derive(readStats());
-  const b=BOSSES[i],p=power(me);
-  B={i,b,p,hp:b.hp,php:p.hp,pmp:p.mp,phase:'msg',ci:0,si:0,guard:false,charged:false,grit:false,hitT:0,dead:0,turn:0,fx:null};
+  const p=power(me);
+  const b=BOSSES[i].shadow?shadowBoss(S.shadowSnap||me.st,SH.m*(S.shadowSnap?1:SH.first)):BOSSES[i];
+  B={i,b,p,hp:b.hp,php:p.hp,pmp:p.mp,phase:'msg',ci:0,si:0,guard:false,charged:false,grit:false,hitT:0,dead:0,turn:0,fx:null,sleep:0,ph:0};
   mode='battle';setSong('battle');
   say([[b.n+'が あらわれた！']],()=>{B.phase='cmd'},SFX.appear,{auto:50});
 }
@@ -605,6 +721,7 @@ function bLog(steps,done){
 }
 function playerAct(kind){
   const {b,p}=B;const out=[];
+  if(B.sleep){B.sleep=0;return [[[S.name+'は ねむくて','うごけない…'],()=>SFX.back()]]}
   if(kind==='attack'){
     const r=rollAttack(p,b);
     out.push([[S.name+'の こうげき！'],null]);
@@ -624,18 +741,28 @@ function playerAct(kind){
   return out;
 }
 function bossAct(){
-  const {b,p}=B;const out=[];
+  const {p}=B;const out=[];
   if(B.hp<=0)return out;
+  const ratio=B.hp/B.b.hp,b=effBoss(B.b,ratio),np=phaseCount(B.b,ratio);
+  if(np>B.ph){B.ph=np;out.push([[b.n+'の','ようすが かわった！'],()=>{flash={c:'#a060ff',t:20};shake=10;SFX.charge()}])}
+  if(b.regen&&B.hp<B.b.hp){
+    const h=Math.round(B.b.hp*b.regen);
+    out.push([[b.n+'は','くよくよ ぼやいて','HPを かいふくした！'],()=>{B.hp=Math.min(B.b.hp,B.hp+h);SFX.heal()}]);
+  }
+  if(b.drain&&B.pmp>0){
+    const dr=Math.min(b.drain,B.pmp);
+    out.push([[b.n+'の ふあんが','MPを '+dr+' すいとった！'],()=>{B.pmp=Math.max(0,B.pmp-dr);flash={c:'#4020a0',t:14};SFX.hurt()}]);
+  }
   if(b.charge&&!B.charged&&B.turn%3===2){
     B.charged=true;
-    out.push([[b.n+'は','おおきく いきを すいこんだ！'],()=>SFX.charge()]);
+    out.push([[b.n+'は',b.shadow?'ちからを ためている！':'おおきく いきを すいこんだ！'],()=>SFX.charge()]);
     return out;
   }
   const big=B.charged;B.charged=false;
   const times=(b.twice&&!big&&p.spd<b.spd&&Math.random()<.6)?2:1;
   for(let k=0;k<times;k++){
-    const r=rollBoss(p,b,big,B.guard);
-    out.push([[big?b.n+'の '+(b.spr==='WHALE'?'おおなみ':'かみなり')+'！':b.n+'の こうげき！'],big?()=>{flash={c:'#fcfcfc',t:12};SFX.charge()}:null]);
+    const r=rollBoss(p,b,big,B.guard,B.hp/B.b.hp);
+    out.push([[big?b.n+'の '+(b.big||'ぜんりょくの いちげき')+'！':b.n+'の こうげき！'],big?()=>{flash={c:'#fcfcfc',t:12};SFX.charge()}:null]);
     if(r.miss){out.push([['しかし '+S.name+'は','すばやく かわした！'],()=>SFX.dodge()]);continue}
     out.push([[S.name+'は '+r.d+' の ダメージを うけた！'],()=>{
       B.php-=r.d;shake=12;SFX.hurt();
@@ -643,12 +770,15 @@ function bossAct(){
       else if(B.php<=0)B.php=0;
     }]);
   }
+  if(b.pollen&&!big&&pollenHit(p,b,B.guard)){
+    out.push([[b.n+'の かふんが ふわり…','ねむけが おそってくる！'],()=>{B.sleep=1;flash={c:'#f8c8ff',t:16};SFX.heal()}]);
+  }
   return out;
 }
 function runTurn(kind){
   B.phase='msg';B.guard=kind==='guard';B.turn++;
   const pFirst=firstMove(B.p,B.b)||kind==='guard';
-  const pa=playerAct(kind),ba=()=>bossAct();
+  const pa=()=>playerAct(kind),ba=()=>bossAct();
   /* プレイヤーと ボスの こうどうを じゅんばんに ながす */
   const chain=(lists,k)=>{
     if(checkEnd())return;
@@ -675,13 +805,17 @@ function checkEnd(){
   return false;
 }
 function winBattle(){
-  ending=true;const {b,i}=B;const first=!beaten(i);
+  ending=true;const {b,i}=B;const first=!beaten(i),sh=!!b.shadow;
   B.dead=1;setSong('win');
-  const pages=[[b.n+'は','おとなしく なった！'],[b.n+'は','なかまに なった。']];
-  if(first){S.beat.push(i);persist();pages.push(['ボスメダル ★ を てにいれた！'])}
+  const pages=sh?[[b.n+'は','すっと きえていった…。'],['でも こころの なかで','ずっと いっしょだよ。']]
+               :[[b.n+'は','おとなしく なった！'],[b.n+'は','なかまに なった。']];
+  if(first){S.beat.push(i);pages.push(['ボスメダル ★ を てにいれた！'])}
+  if(sh){S.shadowSnap=Object.assign({},me.st);S.shadowWins=(S.shadowWins||0)+1;
+    pages.push(first?['しょうごう「じぶんを','こえた 人」を てにいれた！']:['きのうの じぶんを','また こえた！（'+S.shadowWins+'かいめ）'])}
+  persist();
   pages.push(b.real);
-  if(first&&i+1<BOSSES.length)pages.push(['どこかで あたらしい','けはいが する…。']);
-  if(first&&i===BOSSES.length-1)pages.push(['おめでとう！','あそび島の ボスを','ぜんぶ なかまに した！'],['しょうごう「島の えいゆう」を','てにいれた！']);
+  if(first&&i<9)pages.push(['どこかで あたらしい','けはいが する…。']);
+  if(first&&i===9)pages.push(['おめでとう！','あそび島の ボスを','ぜんぶ なかまに した！'],['しょうごう「島の えいゆう」を','てにいれた！'],['…でも まだ だれかの','すがたが みえる。','「ぼうけん」から いってみよう。']);
   say(pages,()=>{ending=false;B=null;mode='field'},null);
 }
 function loseBattle(){
@@ -1070,11 +1204,14 @@ function drawCmd(active){
 }
 function drawList(items,sel,active,onTap,h){
   win(96,8,152,h);
-  items.forEach((s,i)=>{
-    const y=16+i*16;txt(s[0],116,y,s[1]);
+  const rows=Math.min(items.length,Math.floor((h-8)/16)),top=Math.max(0,Math.min(sel-(rows>>1),items.length-rows));
+  for(let r=0;r<rows;r++){
+    const i=top+r,y=16+r*16,s=items[i];txt(s[0],116,y,s[1]);
     if(active)hits.push({x:100,y:y-1,w:144,h:16,fn(){onTap(i)}});
-  });
-  cursor(108,20+sel*16,active);
+  }
+  if(top>0){ctx.fillStyle=C.white;for(let k=0;k<3;k++)ctx.fillRect(238-k,13+k,1+k*2,1)}
+  if(top+rows<items.length){ctx.fillStyle=C.white;for(let k=0;k<3;k++)ctx.fillRect(236+k,h-10+k,5-k*2,1)}
+  cursor(108,20+(sel-top)*16,active);
 }
 function drawTrainInfo(){
   win(8,158,240,76);
@@ -1087,7 +1224,9 @@ function drawBossInfo(){
   if(bi===BOSSES.length){txt('ひろばに もどる。',18,165);return}
   const b=BOSSES[bi];
   if(!bossOpen(bi)){txt('？？？',18,165,C.yellow);txt('まだ すがたが みえない…。',18,181);txt('まえの ボスと なかまに なろう。',18,197,C.gray);return}
-  txt(b.n,18,165,C.yellow);txt('めやす：レベル '+b.lv+'　（いま '+me.lv+'）',18,181,me.lv>=b.lv?C.green:C.white);
+  txt(b.n,18,165,C.yellow);
+  if(b.shadow){txt('いまの きみに あわせて つよくなる。',18,181);txt(S.shadowWins?'★ こえた かいすう：'+S.shadowWins:'まだ たたかって いない',18,197,S.shadowWins?C.yellow:C.gray);txt('HP '+me.hp+'　MP '+me.mp,18,213,C.gray);return}
+  txt('めやす：レベル '+b.lv+'　（いま '+me.lv+'）',18,181,me.lv>=b.lv?C.green:C.white);
   txt(beaten(bi)?'★ なかまに なった':'まだ たたかって いない',18,197,beaten(bi)?C.yellow:C.gray);
   txt('HP '+me.hp+'　MP '+me.mp,18,213,C.gray);
 }
@@ -1101,7 +1240,7 @@ function drawConfirm(){
 }
 function drawStatus(){
   win(8,8,240,148);
-  txt(S.name,20,16,C.yellow);txtR(S.beat.length>=BOSSES.length?'島の えいゆう':me.title,236,16);
+  txt(S.name,20,16,C.yellow);txtR(beaten(10)&&S.shadowWins?'じぶんを こえた 人':beaten(9)?'島の えいゆう':me.title,236,16);
   txt('LV '+me.lv+'　HP '+me.hp+'　MP '+me.mp,20,32);
   STATS.forEach((s,i)=>{
     const y=48+i*15,v=me.st[s.k]||0;
@@ -1193,7 +1332,7 @@ function draw(){
     const listMode=mode==='train'||mode==='boss';
     if(!listMode)drawCmd(mode==='field'&&!cf);
     if(mode==='train'){drawList([...PLACES.map(p=>[p.name]),['もどる']],ti,!cf&&!msg,i=>{ti=i;SFX.move();pickPlace()},120);if(!msg&&!cf)drawTrainInfo();if(cf&&!cf.lines)drawTrainInfo()}
-    if(mode==='boss'){drawList([...BOSSES.map((b,i)=>bossOpen(i)?[b.n+(beaten(i)?' ★':''),beaten(i)?C.yellow:C.white]:['？？？',C.gray]),['もどる']],bi,!cf&&!msg,i=>{bi=i;SFX.move();pickBoss()},120);if(!msg&&!cf)drawBossInfo();if(cf&&!cf.lines)drawBossInfo()}
+    if(mode==='boss'){drawList([...BOSSES.map((b,i)=>bossOpen(i)?[b.n+(beaten(i)?' ★':''),beaten(i)?C.yellow:C.white]:['？？？',C.gray]),['もどる']],bi,!cf&&!msg,i=>{bi=i;SFX.move();pickBoss()},144);if(!msg&&!cf)drawBossInfo();if(cf&&!cf.lines)drawBossInfo()}
     if(mode==='status'){drawStatus();if(!msg)drawStatusFoot()}
     if(mode==='talk'&&!msg)drawTalk();
     if(cf)drawConfirm();
@@ -1240,7 +1379,7 @@ function pickBoss(){
   if(bi===BOSSES.length){mode='field';SFX.back();return}
   if(!bossOpen(bi)){SFX.back();say([['まだ すがたが みえない…。']]);return}
   SFX.ok();const b=BOSSES[bi];
-  ask([b.n+'に いどむ？',...(me.lv<b.lv?['（めやすは レベル '+b.lv+'）']:[])],()=>{SFX.ok();startBattle(bi)},null);
+  ask([b.n+'に いどむ？',...(!b.shadow&&me.lv<b.lv?['（めやすは レベル '+b.lv+'）']:[])],()=>{SFX.ok();startBattle(bi)},null);
 }
 function input(a){
   if(mode==='tunnel')return;
