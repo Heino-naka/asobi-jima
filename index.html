@@ -39,8 +39,9 @@ a{color:#fcd800}
 <div class="below">
   <details>
     <summary>おとなの人へ</summary>
-    <p>各ゲームで遊ぶと、この島の主人公の「つよさ」が育ちます。ちから＝なわとび、すばやさ＝くりひろい、かしこさ＝あんざんレース、こころ＝気もちの森、じゅもん＝タイピング探検、きようさ＝おしりぺんぺん。</p>
+    <p>各ゲームで遊ぶと、この島の主人公の「つよさ」が育ちます。ちから＝なわとび、すばやさ＝くりひろい、かしこさ＝できたの森（計算の5つのゲーム）、こころ＝気もちの森、じゅもん＝タイピング探検、きようさ＝おしりぺんぺん。</p>
     <p>「ぼうけん」では、育てたつよさでボスに挑みます。ちから＝こうげき、すばやさ＝先に動く・よける、きようさ＝かいしんの一撃、じゅもん＝ひのこの威力、かしこさ＝MP、こころ＝いやしの量・ふんばり。負けても失うものはなく、苦手なボスには「どのしゅぎょうが効くか」のヒントが出ます。ボスは10体と、最後に現れる「きのうの じぶん」（前に勝ったときの自分より少し強い影。成長した分だけ勝てます）がいます。すべてのゲームをやり込むと、レベルは99に近づきます。</p>
+    <p><b>バランス調整のお知らせ（2026年12月）</b>：「かずの塔」の行き先を、あんざんレースから計算ゲームの入口「できたの森」に変え、かしこさは5つのゲーム全体の進みぐあいで決まるようにしました。じゅもん（タイピング）は、市町村がこれから増えることに合わせ、茨城県の44市町村をめぐるほど育つ基準にしました。以前より「かしこさ」「じゅもん」とレベルが下がることがありますが、各ゲームの記録と、なかまになったボスはそのまま残ります。</p>
     <p>最初にテレビのスイッチを入れる演出があります（同じタブで2回目からは、とばしてタイトルから始まります。演出中にタップするとスキップできます）。</p>
     <p>登録はいりません。つよさは、同じ端末・同じブラウザに残っている各ゲームの記録から計算しています。記録を外へ送ることはありません。</p>
     <p>音が出ないときは、「おと」がONか、端末の音量を確認してください。iPhoneでは消音スイッチがONだと鳴らないことがあります。</p>
@@ -376,7 +377,7 @@ function drawNakama(){
 const STATS=[
   {k:'chikara',n:'ちから',g:'なわとび'},
   {k:'subayasa',n:'すばやさ',g:'くりひろい'},
-  {k:'kashikosa',n:'かしこさ',g:'あんざん'},
+  {k:'kashikosa',n:'かしこさ',g:'けいさん'},
   {k:'kokoro',n:'こころ',g:'気もちの森'},
   {k:'kotoba',n:'じゅもん',g:'タイピング'},
   {k:'kiyousa',n:'きようさ',g:'ぺんぺん'}];
@@ -384,15 +385,49 @@ const ZERO={chikara:0,subayasa:0,kashikosa:0,kokoro:0,kotoba:0,kiyousa:0};
 const TITLES=[[1,'たびだちの こ'],[4,'みならい'],[8,'がんばりや'],[15,'しゅぎょうしゃ'],[25,'たつじん'],[40,'めいじん'],[60,'でんせつの こ'],[80,'しまの たいしょう'],[95,'でんせつの えいゆう']];
 const OLD_TYPING={'08302':'ibkm_typing_v1','08236':'omitama_typing_v1','08216':'kasama_typing_v1','08202':'hitachi_typing_v1','08205':'ishioka_typing_v1'};
 /* ===== せいちょうの ものさし（ぜんぶの ゲームを やりこむと 6つとも 99 に ちかづく） =====
-   ちから：なわとびの かいすう＋けんてい／すばやさ：くりひろいの かいすう／かしこさ：あんざん7ステージ★3
-   こころ：気もちの森 27話＋しょうしょ＋ほんもの3／じゅもん：まちの タイピング きろく／きようさ：ぺんぺんの ハイスコア */
-const STAT_V=2;
-const TUNE={jump:5,exam:2,play:.6,anzanMax:91,kokoroMax:95,pen:160,penHidden:8,div:5.9};
+   ちから：なわとびの かいすう＋けんてい／すばやさ：くりひろいの かいすう／かしこさ：できたの森 5つの ゲーム
+   こころ：気もちの森 27話＋しょうしょ＋ほんもの3／じゅもん：茨城県 44市町村の タイピング きろく／きようさ：ぺんぺんの ハイスコア
+   かしこさと じゅもんは「すすみぐあい（0〜1）の なんじょう（mathPow・townPow）× 99」。はじめは のびやすく、やりこむほど ゆっくり のびる */
+const STAT_V=3;   /* きじゅんを かえたら 1つ ふやし、RESET に その つよさを かく（おしらせが 1かい でる） */
+const RESET=['kashikosa','kotoba'];
+const TUNE={jump:5,exam:2,play:.6,kokoroMax:95,pen:160,penHidden:8,div:5.9,
+  towns:44,townScore:9000,townPow:.6,   /* 1まち：あそんだ1＋ハイスコア5＋カード3＋証書1＝10点 */
+  mathPow:.75,mathGame:19,mathHidden:4};   /* できたの森：1ゲーム19点×5＋あんざんの かくしコース4点＝99点 */
+/* できたの畑・商店街・市場：ステージごとの さいこう平均タイム（秒）が good 未満で 75%、great 未満で 100%。クリアだけなら 50% */
+const RACES=[{key:'dekita-hatake',n:11,good:2.5,great:2},{key:'dekita-shotengai',n:12,good:3,great:2.6},{key:'dekita-ichiba',n:12,good:2.5,great:2}];
+const HALF=[0,.5,.75,1];   /* クリア1かい・★1 ＝ 50%、2 ＝ 75%、3 ＝ 100% */
+function mathPoint(){
+  const step=v=>HALF[Math.max(0,Math.min(3,Math.floor(+v||0)))];
+  const an=J('dekita_anzan_v1').stages||{},clears=id=>(an[id]||{}).clears;
+  let a=0,h=0;
+  for(let i=1;i<=7;i++)a+=step(clears(i))||((an[i]||{}).bestReach>0?.1:0);
+  for(let i=1;i<=6;i++)h+=step(clears('h'+i));
+  let p=a/7*TUNE.mathGame+h/6*TUNE.mathHidden;
+  for(const g of RACES){
+    const s=J(g.key),best=s.bests||{},cl=s.cleared||{};let x=0;
+    for(let i=0;i<g.n;i++){const t=best[i];x+=cl[i]?(t!=null&&t<g.great?1:t!=null&&t<g.good?.75:.5):t!=null?.1:0}
+    p+=x/g.n*TUNE.mathGame;
+  }
+  const y=J('dekita-yama'),st=y.stars||{},yc=y.cleared||{};let x=0;
+  for(let i=0;i<7;i++)if(yc[i])x+=step(Math.max(1,+st[i]||0));
+  return p+x/7*TUNE.mathGame;
+}
+function townPoint(t){
+  return 1+5*Math.min(1,(+t.best||0)/TUNE.townScore)+3*(t.cardsTotal>0?Math.min(1,(+t.cards||0)/t.cardsTotal):0)+(t.cert?1:0);
+}
+const curve=(x,p)=>cap(99*Math.pow(Math.min(1,x),p)+1e-6);
 function ratchet(st){
   if(DEMO)return st;
-  if(S.hiV!==STAT_V){S.hi={};S.hiV=STAT_V}
+  if(S.hiV!==STAT_V){
+    /* きじゅんが かわった：かわった つよさだけ はかりなおす。まえから あそんでいる 人には おしらせを だす（growth） */
+    const part=S.hiV===STAT_V-1&&!!S.hi;   /* もっと まえの きじゅんの 人は 6つとも はかりなおす */
+    if(part)RESET.forEach(k=>delete S.hi[k]);else S.hi={};
+    if(S.last)S.rebal={old:Object.assign({},ZERO,S.last),keys:part?RESET:Object.keys(ZERO)};
+    S.shadowSnap=null;   /* まえの きじゅんの つよさでは「きのうの じぶん」に かてなくなるため */
+    S.hiV=STAT_V;persist();
+  }
   const hi=S.hi||(S.hi={});let ch=false;
-  for(const k in st){if(st[k]>(hi[k]||0)){hi[k]=st[k];ch=true}else st[k]=hi[k]}
+  for(const k in st){if(st[k]>(hi[k]||0)){hi[k]=st[k];ch=true}else st[k]=hi[k]||0}
   if(ch)persist();
   return st;
 }
@@ -401,19 +436,17 @@ function readStats(){
   const m=J('mor_ultimate_v2');
   const chikara=cap(Math.sqrt((+m.lifetimeJumps||0)/TUNE.jump)+(m.passedExams||[]).length*TUNE.exam);
   const subayasa=cap((+ls.get('maron_kuri_n_plays')||0)*TUNE.play+Math.sqrt(+ls.get('maron_kuri_n_caught')||0));
-  const st=J('dekita_anzan_v1').stages||{};let ka=0;
-  for(const id in st){const s=st[id]||{};if(s.best!=null||s.bestReach>0)ka+=1;ka+=Math.min(3,+s.clears||0)*4}
   const km=J('kimochi-no-mori');let n=0;
   for(const id in (km.done||{})){const v=km.done[id];n+=Array.isArray(v)?v.length:(v?1:0)}
   const kok=n*3+(km.certSeen?5:0)+(Array.isArray(km.real)?km.real.filter(Boolean).length*3:0);
-  const best={},add=(c,b)=>{best[c]=Math.max(best[c]||0,+b||0)};
-  const tw=J('ibaraki_typing_map_v1').towns||{};for(const c in tw)add(c,tw[c]&&tw[c].best);
-  for(const c in OLD_TYPING){const s=J(OLD_TYPING[c]);const b=Math.max(0,...Object.values(s.best||{}).map(Number).filter(isFinite));if(s.played||b>0)add(c,b)}
-  let ko=0;for(const c in best)ko+=2+Math.floor(Math.min(best[c],12000)/1000);
+  const towns=Object.assign({},J('ibaraki_typing_map_v1').towns);
+  for(const c in OLD_TYPING){const s=J(OLD_TYPING[c]);const b=Math.max(0,...Object.values(s.best||{}).map(Number).filter(isFinite));
+    if(s.played||b>0)towns[c]=Object.assign({},towns[c],{best:Math.max(b,+(towns[c]||{}).best||0)})}
+  let ko=0;for(const c in towns)if(towns[c])ko+=townPoint(towns[c]);
   /* おしりぺんぺん（ももぺんぺん）：ハイスコア。8000点で かくし ステージ */
   const hs=+ls.get('butt_high_score_v3')||0,hid=ls.get('butt_hidden_unlocked_v3')==='true';
   const kiyousa=cap(hs>0?hs/TUNE.pen+(hid?TUNE.penHidden:0):0);
-  return ratchet({chikara,subayasa,kashikosa:cap(ka*99/TUNE.anzanMax),kokoro:cap(kok*99/TUNE.kokoroMax),kotoba:cap(ko),kiyousa});
+  return ratchet({chikara,subayasa,kashikosa:curve(mathPoint()/99,TUNE.mathPow),kokoro:cap(kok*99/TUNE.kokoroMax),kotoba:curve(ko/(TUNE.towns*10),TUNE.townPow),kiyousa});
 }
 function derive(st){
   const total=STATS.reduce((a,s)=>a+(st[s.k]||0),0);
@@ -425,7 +458,7 @@ function derive(st){
 /* ===== しゅぎょうの ばしょ ===== */
 const PLACES=[
  {name:'こころの森',game:'気もちの森',url:'kimochi-no-mori/',desc:'どうぶつの 気もちを みつけよう',stat:'こころ',dev:'スマホ・タブレット・パソコン'},
- {name:'かずの塔',game:'あんざんレース',url:'dekita-no-mori/anzan/',desc:'けいさんで 車を ゴールへ！',stat:'かしこさ',dev:'スマホ・タブレット・パソコン'},
+ {name:'かずの塔',game:'できたの森（けいさん 5つ）',url:'dekita-no-mori/',desc:'たす・ひく・かける・わる・かいもの',stat:'かしこさ',dev:'スマホ・タブレット・パソコン'},
  {name:'ことばの町',game:'いばらきタイピング探検MAP',url:'ibaraki-typing-map/',desc:'町の ことばを うって 地図を ぬろう',stat:'じゅもん',dev:'パソコン・Chromebook'},
  {name:'くりの丘',game:'まろんちゃんの くりひろい',url:'marron_gathering/',desc:'まろんちゃんと くりを ひろおう',stat:'すばやさ',dev:'スマホ・タブレット・パソコン'},
  {name:'なわとび道場',game:'Master of Rope',url:'master_of_rope/',desc:'なわとびの タイミングを つかもう',stat:'ちから',dev:'スマホ・タブレット・パソコン'},
@@ -673,8 +706,12 @@ function advance(quiet){
 /* ===== せいちょうの おしらせ ===== */
 function growth(){
   me=derive(readStats());
-  const last=DEMO?{chikara:14,subayasa:9,kashikosa:24,kokoro:12,kotoba:20,kiyousa:20}:S.last;
+  let last=DEMO?{chikara:14,subayasa:9,kashikosa:24,kokoro:12,kotoba:20,kiyousa:20}:S.last;
   const pages=[];let grew=false;
+  if(!DEMO&&S.rebal){
+    const {old,keys}=S.rebal;last=Object.assign({},old);keys.forEach(k=>{last[k]=me.st[k]});
+    pages.push(...rebalPages(derive(old),derive(last)));
+  }
   if(!last){
     pages.push(['ようこそ、あそび島へ！'],['ゲームで あそぶと','つよさが そだっていくよ。','「しゅぎょう」から えらんでね。']);
   }else{
@@ -688,13 +725,24 @@ function growth(){
     if(me.title!==before.title)pages.push(['しょうごう「'+me.title+'」を','てにいれた！']);
   }
   S.last=me.st;persist();
-  if(pages.length)say(pages,null,grew?SFX.up:null);
+  if(pages.length)say(pages,S.rebal?()=>{delete S.rebal;persist()}:null,grew&&!S.rebal?SFX.up:null);
+}
+/* バランスちょうせいの おしらせ（さいごまで よむと、つぎからは でない） */
+function rebalPages(a,b){
+  const look=Math.floor(a.lv/10)!==Math.floor(b.lv/10);
+  const pages=[
+    ['★ しまからの おしらせ ★','つよさの きじゅんを','みなおしたよ（バランスちょうせい）'],
+    ['かずの塔は「できたの森」へ！','5つの けいさんゲームで','かしこさが そだつよ。'],
+    ['じゅもんは いろんな 町を','めぐるほど そだつよ。','町は これからも ふえるよ！']];
+  if(a.lv!==b.lv)pages.push(['それで レベルが かわったよ。','レベル '+a.lv+' → '+b.lv,...(look?['みための すがたも かわるよ。']:[])]);
+  pages.push(['ゲームの きろくと','なかまの ボスは そのまま。','また いっしょに そだてよう！']);
+  return pages;
 }
 
 /* ===== はなす（ことりとの かいわ） ===== */
 const SUGGEST=[
  ['「それなら こころの森！','どうぶつたちの 気もちを','いっしょに さがそう。」'],
- ['「それなら かずの塔！','けいさんで 車を はしらせよう。','かしこさが そだつよ。」'],
+ ['「それなら かずの塔！','けいさんの ゲームが 5つ あるよ。','かしこさが そだつよ。」'],
  ['「それなら ことばの町！','キーボードで じゅもんを','となえよう。パソコンが いるよ。」'],
  ['「それなら くりの丘！','まろんちゃんと くりを ひろって','すばやさを きたえよう。」'],
  ['「それなら なわとび道場！','ぴょんぴょん とんで','ちからを つけよう。」'],
@@ -1280,7 +1328,7 @@ function drawStatus(){
 }
 function drawStatusFoot(){
   win(8,158,240,76);
-  txt('ちから：なわとび　すばやさ：くり',18,165,C.gray);txt('かしこさ：あんざん　こころ：気もち',18,181,C.gray);
+  txt('ちから：なわとび　すばやさ：くり',18,165,C.gray);txt('かしこさ：けいさん　こころ：気もち',18,181,C.gray);
   txt('じゅもん：タイピング',18,197,C.gray);txt('きようさ：おしりぺんぺん',18,213,C.gray);
 }
 function drawTalk(){
