@@ -117,7 +117,7 @@
 | いばらきタイピング探検MAP | `ibaraki_typing_map_v1` ほか |
 | Master of Rope | `mor_ultimate_v2` |
 | まろんちゃんの くりひろい | `maron_kuri_n_plays` / `maron_kuri_n_caught` |
-| おしりぺんぺん | `butt_high_score_v3` / `butt_hidden_unlocked_v3` |
+| おしりぺんぺん | `momo_best_15`・`30`・`45`・`60`（いちばん高い点） / `momo_unlocked`、リニューアル前の `butt_high_score_v3` / `butt_hidden_unlocked_v3` |
 
 ゲーム側の保存キーや形式を変えたときは、`readStats()` も合わせて直してください。
 
