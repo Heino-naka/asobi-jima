@@ -80,6 +80,9 @@ function txt(s,x,y,col){const g=glyph(String(s),col||C.white);ctx.drawImage(g,x,
 function txtR(s,xr,y,col){const g=glyph(String(s),col||C.white);ctx.drawImage(g,xr-g.width/2,y,g.width/2,g.height/2)}
 function txtBig(s,cx,y,col,k){const g=glyph(String(s),col||C.white);ctx.drawImage(g,Math.round(cx-g.width*k/4),y,g.width*k/2,g.height*k/2)}
 
+/* メッセージの まどに はいらない ときだけ 2ぎょうに わける */
+const two=(a,b)=>glyph(a+' '+b,C.white).width/2>226?[a,b]:[a+' '+b];
+
 /* ===== まど・カーソル ===== */
 function win(x,y,w,h){
   ctx.fillStyle='#000';ctx.fillRect(x,y,w,h);ctx.fillStyle=C.white;
@@ -448,12 +451,14 @@ function readStats(){
   for(const c in OLD_TYPING){const s=J(OLD_TYPING[c]);const b=Math.max(0,...Object.values(s.best||{}).map(Number).filter(isFinite));
     if(s.played||b>0)towns[c]=Object.assign({},towns[c],{best:Math.max(b,+(towns[c]||{}).best||0)})}
   let ko=0;for(const c in towns)if(towns[c])ko+=townPoint(towns[c]);
-  /* おしりぺんぺん（ももぺんぺん）：ハイスコア。8000点で かくし ステージ */
-  const hs=+ls.get('butt_high_score_v3')||0,hid=ls.get('butt_hidden_unlocked_v3')==='true';
+  /* おしりぺんぺん（ももぺんぺん）：ハイスコアと かくし ステージ。butt_ は リニューアル まえ、momo_best_びょうすう は いまの きろく */
+  const hs=Math.max(...['butt_high_score_v3','momo_best_15','momo_best_30','momo_best_45','momo_best_60'].map(k=>+ls.get(k)||0)),
+    hid=ls.get('butt_hidden_unlocked_v3')==='true'||ls.get('momo_unlocked')==='1';
   const kiyousa=cap(hs>0?hs/TUNE.pen+(hid?TUNE.penHidden:0):0);
   return ratchet({chikara,subayasa,kashikosa:curve(mathPoint(),TUNE.mathCurve),kokoro:cap(kok*99/TUNE.kokoroMax),kotoba:curve(ko,TUNE.townCurve),kiyousa});
 }
 function derive(st){
+  st=Object.assign({},ZERO,st);   /* ない こうもくが あっても HP・MPが NaN に ならないように */
   const total=STATS.reduce((a,s)=>a+(st[s.k]||0),0);
   const lv=Math.min(99,1+Math.floor(total/TUNE.div));
   let title=TITLES[0][1];for(const t of TITLES)if(lv>=t[0])title=t[1];
@@ -804,15 +809,15 @@ function playerAct(kind){
   if(kind==='attack'){
     const r=rollAttack(p,b);
     out.push([[S.name+'の こうげき！'],null]);
-    if(r.miss)out.push([[b.n+'は ひらりと かわした！'],()=>SFX.dodge()]);
+    if(r.miss)out.push([two(b.n+'は','ひらりと かわした！'),()=>SFX.dodge()]);
     else out.push([[...(r.crit?['かいしんの いちげき！']:[]),b.n+'に '+r.d+' の ダメージ！'],()=>{B.hp=Math.max(0,B.hp-r.d);B.hitT=18;r.crit?(SFX.crit(),shake=10):SFX.hit()}]);
   }else if(kind==='fire'){
     const d=rollSpell(p);
-    out.push([[S.name+'は ひのこを となえた！'],()=>{B.pmp-=3;flash={c:'#fc7400',t:20};SFX.fire()}]);
+    out.push([[S.name+'は ひのこを となえた！'],()=>{B.pmp=Math.max(0,B.pmp-3);flash={c:'#fc7400',t:20};SFX.fire()}]);
     out.push([[b.n+'に '+d+' の ダメージ！'],()=>{B.hp=Math.max(0,B.hp-d);B.hitT=18;SFX.hit()}]);
   }else if(kind==='heal'){
     const h=rollHeal(p);
-    out.push([[S.name+'は いやしを となえた！'],()=>{B.pmp-=4;flash={c:'#58d854',t:16};SFX.heal()}]);
+    out.push([[S.name+'は いやしを となえた！'],()=>{B.pmp=Math.max(0,B.pmp-4);flash={c:'#58d854',t:16};SFX.heal()}]);
     out.push([['HPが '+Math.min(h,p.hp-B.php)+' かいふくした！'],()=>{B.php=Math.min(p.hp,B.php+h)}]);
   }else if(kind==='guard'){
     out.push([[S.name+'は みを まもっている。'],()=>SFX.guard()]);
@@ -841,9 +846,9 @@ function bossAct(){
   const times=(b.twice&&!big&&p.spd<b.spd&&Math.random()<.6)?2:1;
   for(let k=0;k<times;k++){
     const r=rollBoss(p,b,big,B.guard,B.hp/B.b.hp);
-    out.push([[big?b.n+'の '+(b.big||'ぜんりょくの いちげき')+'！':b.n+'の こうげき！'],big?()=>{flash={c:'#fcfcfc',t:12};SFX.charge()}:null]);
+    out.push([two(b.n+'の',(big?b.big||'ぜんりょくの いちげき':'こうげき')+'！'),big?()=>{flash={c:'#fcfcfc',t:12};SFX.charge()}:null]);
     if(r.miss){out.push([['しかし '+S.name+'は','すばやく かわした！'],()=>SFX.dodge()]);continue}
-    out.push([[S.name+'は '+r.d+' の ダメージを うけた！'],()=>{
+    out.push([two(S.name+'は',r.d+' の ダメージを うけた！'),()=>{
       B.php-=r.d;shake=12;SFX.hurt();
       if(B.php<=0&&!B.grit&&Math.random()<p.grit){B.grit=true;B.php=1;B.saved=true}
       else if(B.php<=0)B.php=0;
@@ -898,8 +903,8 @@ function winBattle(){
   say(pages,()=>{ending=false;B=null;mode='field'},null);
 }
 function loseBattle(){
-  ending=true;const {b}=B;setSong('lose');
-  const pages=[[S.name+'は たおれてしまった…'],['でも だいじょうぶ！','しゅぎょうして','また いどもう。'],['ことり「ヒントだよ。',...b.hint.map((l,k)=>k===b.hint.length-1?l+'」':l)].slice(0,4)];
+  ending=true;const {b}=B,tip=b.hint.map((l,k)=>k===b.hint.length-1?l+'」':l);setSong('lose');
+  const pages=[[S.name+'は たおれてしまった…'],['でも だいじょうぶ！','しゅぎょうして','また いどもう。'],...(b.hint.length>3?[['ことり「ヒントだよ。'],tip]:[['ことり「ヒントだよ。',...tip]])];
   if(b.train){const pi=STAT_PLACE[b.train];pages.push(['「'+PLACES[pi].name+'で','しゅぎょうすると','いいかもね。」'])}
   say(pages,()=>{ending=false;B=null;mode='field';setSong('field')},null);
 }
@@ -1267,11 +1272,11 @@ function drawField(){
   if(bird)spr(BIRD,146,96+((frame>>3)%2)*2,2);
 }
 function drawMini(){
-  win(8,8,80,72);
-  txt(S.name,16,14,C.yellow);
-  txt('LV',16,30);txtR(me.lv,80,30);
-  txt('HP',16,46);txtR(me.hp,80,46);
-  txt('MP',16,62);txtR(me.mp,80,62);
+  win(8,8,84,72);
+  txt(S.name,14,14,C.yellow);
+  txt('LV',14,30);txtR(me.lv,84,30);
+  txt('HP',14,46);txtR(me.hp,84,46);
+  txt('MP',14,62);txtR(me.mp,84,62);
 }
 function drawCmd(active){
   win(96,8,152,64);
@@ -1394,7 +1399,7 @@ function drawBattle(){
       txt(b.n,126,165,C.yellow);
       ctx.fillStyle='#3c3c3c';ctx.fillRect(126,186,112,6);
       ctx.fillStyle=C.orange;ctx.fillRect(126,186,Math.ceil(B.hp/b.hp*112),6);
-      txt(B.charged?'ちからを ためている！':'',126,199,C.yellow);
+      txt(B.charged?'ちからを ためてる！':'',126,199,C.yellow);
     }
   }
 }
@@ -1508,14 +1513,19 @@ cv.addEventListener('pointerdown',e=>{
 });
 
 /* ===== うごかす ===== */
-function loop(){
-  frame++;
+/* 120Hzなどの がめんでも はやおくりに ならないように、1びょう 60コマに そろえる */
+const STEP=1000/60;let lastT=0,acc=0;
+function loop(now){
+  requestAnimationFrame(loop);
+  acc=Math.min(acc+now-lastT,STEP*2);lastT=now;
+  if(acc<STEP-1)return;
+  acc-=STEP;frame++;
   if(msg){
     if(msg.n<msgLen()){if(frame%2===0){msg.n++;if(msg.n%2===0)SFX.blip()}}
     else if(msg.auto&&++msg.wait>=msg.auto)advance(true);
   }
   if(mode==='tunnel'&&!tunnel.gone&&performance.now()/1000-tunnel.t0>1.85){tunnel.gone=true;location.href=BASE+tunnel.p.url}
-  draw();requestAnimationFrame(loop);
+  draw();
 }
 function fit(){
   let s=Math.min(innerWidth/W,(innerHeight-56)/H);if(s>=2)s=Math.floor(s);s=Math.max(1,s);
